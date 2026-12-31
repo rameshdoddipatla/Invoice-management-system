@@ -47,4 +47,4 @@ AI (Claude) proposed the design and wrote the code, test invoices and draft docu
 ## What I'd do next with more time
 User logins, an audit history, permanent storage, purchase order matching and better handling of scans.
 
-## Demo: <link to a 3-5 minute video>
+## Demo: https://drive.google.com/file/d/1rHbNmEOXD1Oc06pFbtRch6mmPj0H2jCu/view?usp=drive_link
