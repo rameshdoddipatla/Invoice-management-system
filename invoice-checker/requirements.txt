@@ -1,0 +1,11 @@
+Flask
+groq
+pypdfium2
+pydantic
+python-dotenv
+pypdf
+Pillow
+pytesseract
+pytest
+gunicorn
+reportlab

@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block body %}
+<form class="box" method="post" action="/upload" enctype="multipart/form-data"
+      onsubmit="this.querySelector('button').disabled=true;this.querySelector('button').textContent='Reading invoice…'">
+  <input type="hidden" name="csrf" value="{{ session.csrf }}">
+  <label>Invoice file (PDF, JPG or PNG, up to 10 MB)
+  <input type="file" name="invoice" accept=".pdf,.jpg,.jpeg,.png" required></label>
+  <button>Upload and check</button>
+</form>
+<dl class="stats">{% for k, v in stats.items() %}<div><dt>{{ k }}</dt><dd>{{ v }}</dd></div>{% endfor %}</dl>
+<h2>Recent invoices</h2><div class="scroll"><table>
+<tr><th>File</th><th>Vendor</th><th>Number</th><th>Total</th><th>Status</th><th>Decision</th></tr>
+{% for r in recent %}<tr><td><a href="/invoice/{{ r.id }}">{{ r.original_name }}</a></td>
+<td>{{ r.vendor_name or '—' }}</td><td>{{ r.invoice_number or '—' }}</td>
+<td>{{ r.currency or '' }} {{ r.total_amount or '—' }}</td>
+<td class="{{ r.status.split()[0] }}">{{ r.status }}</td><td>{{ r.decision }}</td></tr>
+{% else %}<tr><td colspan="6">No invoices yet. Upload one above.</td></tr>{% endfor %}
+</table></div>{% endblock %}

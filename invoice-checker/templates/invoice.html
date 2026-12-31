@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block body %}
+<h1 class="stamp {{ inv.status.split()[0] }}">{{ inv.status }}</h1>
+<p>Record #{{ inv.id }}. Decision: {{ inv.decision }}. <a href="/file/{{ inv.id }}" target="_blank">Open original document</a></p>
+<ul>{% for f in findings %}<li class="{{ 'High' if f.severity == 'high' else 'Warning' }}">{{ f.message }}</li>
+{% else %}<li>No automated check failed. Still compare with the original.</li>{% endfor %}</ul>
+<form method="post" action="/invoice/{{ inv.id }}/save">
+<input type="hidden" name="csrf" value="{{ session.csrf }}">
+<div class="scroll"><table><tr><th>Field</th><th>AI extracted</th><th>Current value (editable)</th></tr>
+{% for f in fields %}<tr><th>{{ f.replace('_', ' ')|capitalize }}</th><td>{{ ai.get(f) or 'Not found' }}</td>
+<td><input name="{{ f }}" value="{{ inv[f] or '' }}" aria-label="{{ f }}"></td></tr>{% endfor %}</table></div>
+<h2>Line items</h2><div class="scroll"><table>
+<tr>{% for f in item_fields %}<th>{{ f.replace('_', ' ')|capitalize }}</th>{% endfor %}</tr>
+{% for i in items + [{}, {}] %}<tr>{% for f in item_fields %}
+<td><input name="{{ f }}" value="{{ i[f] or '' }}" aria-label="{{ f }}"></td>{% endfor %}</tr>{% endfor %}
+</table></div>
+<label><input type="checkbox" name="checked" {{ 'checked' if inv.checked }}> I compared these values with the original document</label>
+<button>Save corrections</button></form>
+<h2>Your decision</h2>
+<form method="post" action="/invoice/{{ inv.id }}/decide">
+<input type="hidden" name="csrf" value="{{ session.csrf }}">
+{% for d, label in [('Approved','Approve'),('On Hold','Put on hold'),('Rejected','Reject')] %}
+<button name="decision" value="{{ d }}">{{ label }}</button>{% endfor %}
+<p>Save any edits first. This only records your decision; nothing is paid.</p></form>
+{% endblock %}
